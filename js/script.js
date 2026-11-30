@@ -133,6 +133,10 @@ const handleSearch = () => {
           case "הרוחץ":
           case "מתקלח":
             return ["מרחץ", "מקלחת", "רוחץ", "הרוחץ"];
+
+          case "ספינה":
+          case "עריבה":
+            return ["ספינה", "עריבה", "ששט"];
           default:
             return [word];
         }
