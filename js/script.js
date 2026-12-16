@@ -137,6 +137,11 @@ const handleSearch = () => {
           case "ספינה":
           case "עריבה":
             return ["ספינה", "עריבה", "ששט"];
+          case "פרה":
+          case "פרות":
+          case "שורים":
+          case "שור":
+            return ["פרות", "פרה", "שור", "שורים"];
           default:
             return [word];
         }
