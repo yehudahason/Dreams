@@ -83,30 +83,9 @@ h3,
 :where(a, button, input):focus-visible {
   outline: 2px solid white;
   outline-offset: 2px;
-  box-shadow: 0 0 0 2px rgb(38, 38, 41), 0 0 0 6px rgb(38, 38, 41);
-}
-
-#NagishLiTag [tabindex]:focus-visible {
-  outline: 2px solid white !important;
-  outline-offset: -2px !important;
-  box-shadow: inset 0 0 0 4px rgb(38, 38, 41) !important;
-}
-
-#NagishLiTag #NagishLiBarStrip.open {
-  min-height: 68px;
-}
-
-#NagishLiTag #NagishLiToggleMenus {
-  min-width: 24px;
-  min-height: 24px;
-}
-
-#NagishLiTag #NagishLiDeveloper a {
-  color: #555 !important;
-}
-
-#NagishLiTag #NagishLiOverlayContent :is(.nlas-title, .nlap-title, a) {
-  color: #685000 !important;
+  box-shadow:
+    0 0 0 2px rgb(38, 38, 41),
+    0 0 0 6px rgb(38, 38, 41);
 }
 
 .skip-link {
