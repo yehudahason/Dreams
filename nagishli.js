@@ -2698,15 +2698,15 @@ function initNagishLi() {
     C += "--\x3e";
     d = '<nagishli id="NagishLiTag" lang="' + g + '">';
     d += '<div id="NagishLiBar">';
-    d += '<div id="NagishLiBarStrip" tabindex="1">';
+    d += '<div id="NagishLiBarStrip">';
     d +=
-      '<span id="NagishLiLogo" alt="' +
-      phrases.logo_alt +
+      '<span id="NagishLiLogo" role="button" tabindex="0" aria-controls="NagishLiMenus" aria-label="' +
+      phrases.a11y_title +
       '" style="background: ' +
       icons.logo +
       "; display: inline-block !important; vertical-align: " +
       ("he" == g ? "middle" : "top") +
-      ' !important;" aria-hidden="true"></span><span id="NagishLiTitle">' +
+      ' !important;"></span><span id="NagishLiTitle">' +
       phrases.a11y_title +
       "</span>" +
       (H
@@ -2717,7 +2717,7 @@ function initNagishLi() {
           icons.toggle_all +
           ';"></span>');
     d +=
-      '<span id="NagishLiMove" style="height: 21px !important; width: 21px !important; vertical-align: middle !important; float: ' +
+      '<span id="NagishLiMove" style="height: 48px !important; width: 48px !important; vertical-align: middle !important; float: ' +
       phrases.align_left +
       " !important; margin-" +
       phrases.align_right +
@@ -2847,23 +2847,23 @@ function initNagishLi() {
       phrases.supported_browsers_exp +
       '" data-balloon-pos="up"><span id="NagishLiSupportedBrowsers">' +
       phrases.supported_browsers +
-      ':<span aria-label="' +
+      ':<span role="img" aria-label="' +
       phrases.chrome +
       '" style="background: ' +
       icons.chrome +
-      ';"></span><span aria-label="' +
+      ';"></span><span role="img" aria-label="' +
       phrases.edge +
       '" style="background: ' +
       icons.edge +
-      ';"></span><span aria-label="' +
+      ';"></span><span role="img" aria-label="' +
       phrases.firefox +
       '" style="background: ' +
       icons.firefox +
-      ';"></span><span aria-label="' +
+      ';"></span><span role="img" aria-label="' +
       phrases.opera +
       '" style="background: ' +
       icons.opera +
-      ';"></span><span aria-label="' +
+      ';"></span><span role="img" aria-label="' +
       phrases.explorer +
       '" style="background: ' +
       icons.explorer +
@@ -2909,13 +2909,15 @@ function initNagishLi() {
         (d +=
           '<a href="' +
           phrases.developed_in_link +
-          '" target="_blank" id="NLDevelopedIn" data-balloon="' +
+          '" target="_blank" id="NLDevelopedIn" aria-label="' +
+          phrases.developed_in +
+          '" data-balloon="' +
           phrases.developed_in +
           '" data-balloon-pos="' +
           phrases.align_right +
           '" tabindex="16"><span aria-hidden="true" style="background: ' +
           icons.sod +
-          '; display: inline-block !important;"></a>'),
+          '; display: inline-block !important;"></span></a>'),
         (d += "</div>"),
         (d += "</li>"));
     d += "</ul>";
@@ -3345,13 +3347,13 @@ function initNagishLi() {
       "nagishli#NagishLiTag, nagishli#NagishLiTag:before, nagishli#NagishLiTag:after { box-sizing: border-box !important; }";
     e +=
       commons.menus +
-      " { list-style: none !important; display: none; padding: 0 !important; margin: 0 !important; width: 100% !important; min-width: 345px !important; max-height: " +
+      " { list-style: none !important; display: none; padding: 0 !important; margin: 0 !important; width: 100% !important; min-width: min(345px, 100vw) !important; max-height: " +
       (a(window).height() - 41) +
       "px; overflow-x: hidden !important; height: 100%; }";
     H && (e += commons.menus + " { overflow: hidden !important; }");
     e +=
       commons.bar +
-      " { position: fixed !important; direction: " +
+      " { position: fixed !important; max-width: 100vw; direction: " +
       phrases.dir +
       "; text-align: " +
       phrases.align_right +
@@ -3384,7 +3386,7 @@ function initNagishLi() {
       " !important; }";
     e +=
       commons.dd +
-      " > .nl-dropdown-menu > li > div { display: block !important; color: #6f6f6f !important; background: #EEE !important; box-shadow: 0 1px 0 white inset, 0 -1px 0 #d5d5d5 inset !important; text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.3) !important; padding: 15px !important; cursor: pointer !important; }";
+      " > .nl-dropdown-menu > li > div { display: block !important; color: #555 !important; background: #EEE !important; box-shadow: 0 1px 0 white inset, 0 -1px 0 #d5d5d5 inset !important; text-shadow: 0 -1px 0 rgba(255, 255, 255, 0.3) !important; padding: 15px !important; cursor: pointer !important; }";
     e +=
       commons.dd +
       " > .nl-dropdown-menu > li > div:hover { background: #f6f6f6 !important; }";
@@ -3781,6 +3783,62 @@ function initNagishLi() {
       ": 5px !important; background-color: transparent; }";
     e += "</style>";
     a("body").append(C, e, d);
+    var toolbar = document.getElementById("NagishLiTag");
+    var strip = document.getElementById("NagishLiBarStrip");
+    var launcher = document.getElementById("NagishLiLogo");
+    var skipLink = document.querySelector(".skip-link");
+
+    // Use document order, with the site's skip link before the fixed toolbar.
+    if (skipLink) skipLink.after(toolbar);
+    toolbar.setAttribute("role", "region");
+    toolbar.setAttribute("aria-label", phrases.a11y_title);
+
+    toolbar.querySelectorAll("[tabindex]").forEach(function (control) {
+      control.tabIndex = 0;
+      if (control.matches("div, span")) control.setAttribute("role", "button");
+    });
+
+    function trackExpanded(control, toggle) {
+      function sync() {
+        var expanded = toggle.classList.contains("open");
+        control.setAttribute("aria-expanded", String(expanded));
+        if (toggle === strip && expanded) {
+          a(commons.menus).css("max-height", a(window).height() - strip.offsetHeight + "px");
+        }
+      }
+      sync();
+      new MutationObserver(sync).observe(toggle, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+
+    trackExpanded(launcher, strip);
+    toolbar.querySelectorAll(".nl-dropdown-toggle").forEach(function (toggle) {
+      toggle.setAttribute("aria-controls", toggle.nextElementSibling.id);
+      trackExpanded(toggle, toggle);
+    });
+
+    toolbar.addEventListener("keydown", function (event) {
+      var control = event.target;
+      if (event.key === "Escape" && strip.classList.contains("open") &&
+          !toolbar.querySelector(".NagishLiOverlay")) {
+        event.preventDefault();
+        launcher.focus();
+        launcher.click();
+      } else if ((event.key === "Enter" || event.key === " ") &&
+                 control.matches("div[role='button'], span[role='button'], li[role='button']")) {
+        event.preventDefault();
+        control.click();
+      }
+    });
+
+    toolbar.addEventListener("focusout", function (event) {
+      if (event.relatedTarget && !toolbar.contains(event.relatedTarget) &&
+          strip.classList.contains("open")) {
+        launcher.click();
+      }
+    });
     a("video, audio").attr("nl-role", "media");
     a("iframe[src*='youtube.com']").attr("nl-role", "ytmedia");
     a(commons.dd + " > #NagishLiColors > li > #NLGrayscaleColors").click(
@@ -4642,7 +4700,7 @@ function initNagishLi() {
     ).click(function (b) {
       if ("NagishLiStatement" == b.target.id && K) window.location.replace(K);
       else {
-        a("body[nl-kbnav]").length && a(this).blur();
+        var opener = this;
         a("html")[0].style.setProperty("overflow", "hidden", "important");
         a("body")[0].style.setProperty("overflow", "hidden", "important");
         a(document).on("keydown.nlkbnav mousedown.nlkbnav", function (b) {
@@ -4654,22 +4712,10 @@ function initNagishLi() {
               38 !== b.which) ||
             27 === b.which
           )
-            (a("#DeveloperMsg").length
-              ? a(".NagishLiOverlay").fadeOut("fast", function () {
-                  a(this).remove();
-                  a("body[nl-kbnav]").length &&
-                    a(
-                      commons.dd +
-                        " > #NagishLiInfo > li > #NagishLiHowAccessible",
-                    ).focus();
-                })
-              : a(".NagishLiOverlay").fadeOut("fast", function () {
-                  a(this).remove();
-                  a("body[nl-kbnav]").length &&
-                    a(
-                      commons.dd + " > #NagishLiInfo > li > #NagishLiStatement",
-                    ).focus();
-                }),
+            (a(".NagishLiOverlay").fadeOut("fast", function () {
+                a(this).remove();
+                opener.focus();
+              }),
               a("html")[0].style.setProperty("overflow", "", ""),
               a("body")[0].style.setProperty("overflow", "", ""),
               a(document).off("keydown.nlkbnav mousedown.nlkbnav"));
@@ -4748,11 +4794,17 @@ function initNagishLi() {
             " !important; border-radius: 25px !important; overflow-x: hidden !important; direction: " +
             phrases.dir +
             ' !important; cursor: context-menu !important;">' +
-            b +
+            b.replace(/tabindex="[1-9][0-9]*"/g, 'tabindex="0"') +
             "</div></div>",
         )
           .fadeIn("fast")
           .appendTo("#NagishLiTag");
+        var dialog = document.getElementById("NagishLiOverlayContent");
+        var dialogTitle = dialog.querySelector(".nlap-title, .nlas-title");
+        dialogTitle.id = "NagishLiDialogTitle";
+        dialog.setAttribute("role", "dialog");
+        dialog.setAttribute("aria-modal", "true");
+        dialog.setAttribute("aria-labelledby", dialogTitle.id);
         c = a("#NagishLiOverlayContent a");
         var d = c.first(),
           e = c.last();
@@ -4912,7 +4964,9 @@ function initNagishLi() {
         '<li style="border-color: transparent !important;" tabindex="35" id="NLCloseColorPanel" role="button"><span aria-hidden="true">&#x274c;&#xfe0e;</span><span class="nagishli-sr-only">' +
         phrases.custom_colors_close +
         "</span></li></ul>";
-      document.getElementById("NLCustomColors").innerHTML = e;
+      document.getElementById("NLCustomColors").innerHTML = e
+        .replace(/tabindex="35"/g, 'tabindex="0"')
+        .replace(/(<li style="background-color:[^"]*") tabindex="0"/g, '$1 tabindex="0" role="button"');
       "none" != b.css("display") &&
         (a(commons.checkmark).prependTo(a("div#NLCustomColors")),
         a(
@@ -5231,13 +5285,13 @@ function initNagishLi() {
         "mouseenter" === b.type ? "white" : "transparent",
       );
     });
-    a(commons.dd + " > .nl-dropdown-menu > li > div[tabindex='13']").click(
+    a(commons.dd + " > .nl-dropdown-menu > li.not-clickable > div[data-balloon-length='large']").click(
       function () {
         alert(a(this).data("balloon"));
       },
     );
     a(window).resize(function () {
-      a(commons.menus).css("max-height", a(window).height() - 41 + "px");
+      a(commons.menus).css("max-height", a(window).height() - strip.offsetHeight + "px");
     });
     a("body").css("-ms-overflow-style", "scrollbar");
     a(commons.menus + " > li.nl-dropdown > ul.nl-dropdown-menu > li").on(
@@ -5261,7 +5315,6 @@ function initNagishLi() {
       a(this).text().trim().length ||
         a(this).append(document.createTextNode(phrases.unsupported_media));
     });
-    a("h1, h2, h3, h4, h5, h6").attr("role", "heading");
     a(commons.dd + " > #NagishLiMisc > li > #NLSkipLinks > #NLSkipLinksVal").on(
       "change",
       function () {

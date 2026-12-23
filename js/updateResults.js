@@ -1,12 +1,31 @@
-export default function updateResults(element, btn, matches, title) {
-  const hasResults = matches.length > 0;
+export default function updateResults(element, matches, title, language) {
+  const heading = document.createElement("h3");
+  heading.id = element.getAttribute("aria-labelledby");
+  heading.className = "result-heading";
+  heading.textContent = title;
+  if (language) heading.lang = language;
 
-  element.style.display = hasResults ? "block" : "none";
+  if (matches.length === 0) {
+    const message = document.createElement("p");
+    message.className = "empty-results";
+    message.textContent = "אין תוצאות";
+    element.replaceChildren(heading, message);
+    return;
+  }
 
-  btn.innerText = hasResults ? `הסתר ${title}` : `הצג ${title}`;
+  const contents = document.createDocumentFragment();
+  for (const [index, match] of matches.entries()) {
+    if (index > 0) {
+      const separator = document.createElement("p");
+      separator.setAttribute("aria-hidden", "true");
+      separator.textContent = "*";
+      contents.append(separator);
+    }
 
-  element.innerHTML = `
-    <h4>${title}</h4>
-    ${hasResults ? matches.join("<br/><p>*</p>") : "<h5>אין תוצאות</h5>"}
-  `;
+    const excerpt = document.createElement("p");
+    excerpt.className = "result-excerpt";
+    excerpt.textContent = match;
+    contents.append(excerpt);
+  }
+  element.replaceChildren(heading, contents);
 }

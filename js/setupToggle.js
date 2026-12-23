@@ -1,9 +1,16 @@
-export default function setupToggle(btn, element, name) {
-  btn.addEventListener("click", () => {
-    const isHidden = getComputedStyle(element).display === "none";
+export function setExpanded(button, element, expanded) {
+  element.hidden = !expanded;
+  button.setAttribute("aria-expanded", String(expanded));
+}
 
-    element.style.display = isHidden ? "block" : "none";
+export default function setupToggle(button, element) {
+  const action = button.querySelector(".toggle-action");
 
-    btn.innerText = isHidden ? `הסתר ${name}` : `הצג ${name}`;
-  });
+  function setVisibility(expanded) {
+    setExpanded(button, element, expanded);
+    action.textContent = expanded ? "הסתר" : "הצג";
+  }
+
+  button.addEventListener("click", () => setVisibility(element.hidden));
+  return setVisibility;
 }

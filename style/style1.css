@@ -10,6 +10,7 @@ body {
   color: rgb(241, 241, 241);
   text-align: right;
   direction: rtl;
+  background-color: rgb(12, 16, 18);
   background-image: url(../img/bg.jpg);
   background-repeat: no-repeat;
   background-attachment: fixed;
@@ -41,21 +42,22 @@ h1 {
   font-weight: 500;
 }
 h2,
-h4 {
+.result-heading {
   text-align: center;
   margin: 10px 20px;
   color: rgb(240, 201, 142);
   font-size: 2rem;
   font-weight: 500;
 }
-h3 {
+h3,
+.subheading {
   text-align: center;
   margin: 10px 20px;
   color: rgb(240, 201, 142);
   font-size: 1.25rem;
   font-weight: 500;
 }
-h5 {
+.empty-results {
   font-weight: 500;
   font-size: 1.25rem;
   color: aliceblue;
@@ -76,6 +78,49 @@ h5 {
 }
 .headercontainer a:hover {
   color: burlywood;
+}
+
+:where(a, button, input):focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px rgb(38, 38, 41), 0 0 0 6px rgb(38, 38, 41);
+}
+
+#NagishLiTag [tabindex]:focus-visible {
+  outline: 2px solid white !important;
+  outline-offset: -2px !important;
+  box-shadow: inset 0 0 0 4px rgb(38, 38, 41) !important;
+}
+
+#NagishLiTag #NagishLiBarStrip.open {
+  min-height: 68px;
+}
+
+#NagishLiTag #NagishLiToggleMenus {
+  min-width: 24px;
+  min-height: 24px;
+}
+
+#NagishLiTag #NagishLiDeveloper a {
+  color: #555 !important;
+}
+
+#NagishLiTag #NagishLiOverlayContent :is(.nlas-title, .nlap-title, a) {
+  color: #685000 !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  z-index: 10000000;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  color: black;
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
 }
 
 a {
@@ -100,6 +145,7 @@ a {
   min-height: 60vh;
   letter-spacing: 1px;
   line-height: 2rem;
+  overflow-wrap: anywhere;
   color: rgb(239, 239, 239);
   border: 1px solid rgb(97, 93, 87);
   font-weight: 550;
@@ -115,10 +161,14 @@ a {
   min-height: 60vh;
   letter-spacing: 1px;
   line-height: 2rem;
+  overflow-wrap: anywhere;
   color: rgb(216, 213, 213);
   font-weight: 550;
   padding: 1rem;
   border-radius: 10px;
+}
+.main-container-search[hidden] {
+  display: block;
   visibility: hidden;
 }
 
@@ -147,23 +197,27 @@ a {
 }
 .hover-con {
   position: relative;
-  cursor: pointer;
   transform: translateY(3px);
+}
+.hint-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  line-height: inherit;
 }
 .hover-con .info {
   position: absolute;
-  visibility: hidden;
   left: 15px;
   top: -2rem;
   width: 11.5rem;
+  max-width: calc(100vw - 2rem);
+  z-index: 1;
   background-color: rgb(38, 38, 41);
   border: 1px solid rgb(97, 93, 87);
   border-radius: 10px;
   padding: 5px 0;
   text-align: center;
-}
-.hover-con:hover .info {
-  visibility: visible;
 }
 
 .result-btns {
@@ -175,6 +229,7 @@ a {
 .result-btns button {
   padding: 4px;
   border: none;
+  min-height: 24px;
 }
 .result-btns button:hover {
   background-color: rgb(152, 138, 120);
@@ -182,13 +237,27 @@ a {
 input[type="text"] {
   padding: 0.2rem 0.6rem;
   border-radius: 8px;
-  min-width: 220px;
+  box-sizing: border-box;
+  min-width: min(220px, 100%);
+  max-width: 100%;
   font-size: 1.5rem;
 }
 #searchForm {
   display: flex;
   justify-content: center;
   gap: 1rem;
+  max-width: 100%;
+}
+.search-error {
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0.25rem 0.75rem;
+  background-color: rgb(38, 38, 41);
+  border-radius: 8px;
+  text-align: center;
+}
+.result-excerpt {
+  margin: 0;
 }
 button {
   padding: 0.2rem 0.6rem;
@@ -206,6 +275,10 @@ button {
 
 .cntrlnk {
   text-align: center;
+}
+
+.cntrlnk a {
+  text-decoration: underline;
 }
 
 .attribution {
@@ -232,7 +305,8 @@ button {
 }
 
 .attribution a:hover {
-  opacity: 0.5;
+  color: blanchedalmond;
+  text-decoration: underline;
 }
 
 /* Separator dot */
@@ -276,7 +350,8 @@ button {
   .main-container-search {
     margin-top: 0.5rem;
   }
-  h3 {
+  h3,
+  .subheading {
     margin: 10px 0;
   }
 }
