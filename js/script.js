@@ -151,12 +151,15 @@ function findMatches(books, query) {
           return ["פרות", "פרה", "שור", "שורים"];
         case "בירה":
         case "ברה":
-        case "חיטים":
-        case "חטים":
-        case "חיטין":
         case "שכר":
         case "שיכר":
           return ["חטין", "שכר", "שיכר", "חיטים", "חטים", "חיטין"];
+        case "חיטים":
+        case "חיטה":
+        case "חטים":
+        case "חיטין":
+        case "חיטן":
+          return ["חטים", "חיטים", "חיטה", "חטין", "חיטין"];
         default:
           return [word];
       }
