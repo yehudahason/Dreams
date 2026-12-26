@@ -149,6 +149,14 @@ function findMatches(books, query) {
         case "שורים":
         case "שור":
           return ["פרות", "פרה", "שור", "שורים"];
+        case "בירה":
+        case "ברה":
+        case "חיטים":
+        case "חטים":
+        case "חיטין":
+        case "שכר":
+        case "שיכר":
+          return ["חטין", "שכר", "שיכר", "חיטים", "חטים", "חיטין"];
         default:
           return [word];
       }
@@ -221,7 +229,8 @@ form.addEventListener("submit", (event) => {
     error.hidden = false;
     input.setAttribute("aria-invalid", "true");
     input.setAttribute("aria-describedby", "searchError searchHint");
-    if (document.activeElement === input) status.textContent = error.textContent;
+    if (document.activeElement === input)
+      status.textContent = error.textContent;
     else input.focus();
     return;
   }
